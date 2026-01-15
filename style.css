@@ -1,0 +1,168 @@
+:root {
+    --bg: #FFFFFF;
+    --border: #E5E5E5;
+    --divider: #CDCDCD;
+    --text: #1F2128;
+  
+    --checkbox-border: #CDCDCD;
+    --checkbox-hover: #BDBDBD;
+    --checkbox-active: #BDBDBD;
+    --checkbox-checked: #5087F8;
+  
+    --btn-main: #FFCE22;
+    --btn-hover: #FFD84D;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    background: #fff;
+    font-family: 'Montserrat', sans-serif;
+  }
+  
+  /* ================== CONTAINER ================== */
+  .container {
+    width: 370px;
+    height: 326px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    margin: 40px auto;
+    box-shadow: 0px 8px 15px 0px #1414141F, 0px 0px 4px 0px #1414141A;
+  }
+  
+  .header,
+  .list,
+  .footer {
+    padding: 0 14px;
+  }
+  
+  /* ================== HEADER ================== */
+  .header {
+    padding-top: 8px;
+  }
+  
+  /* ================== DIVIDER ================== */
+  .divider {
+    height: 0px;
+    width: 340px;
+    border: 0.7px solid var(--divider);
+    margin: 10px auto;
+  }
+  
+  /* ================== SCROLLABLE LIST ================== */
+  .list {
+    flex: 1;
+    overflow-y: auto;
+  }
+  
+  .list::-webkit-scrollbar {
+    width: 0;
+  }
+  .list {
+    scrollbar-width: none;
+  }
+  
+  .item {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+  
+  .label {
+    font-size: 14px;
+    line-height: 130%;
+    color: var(--text);
+  }
+  
+  /* ================== CHECKBOX ================== */
+  .checkbox {
+    width: 23px;
+    height: 23px;
+    border-radius: 6px;
+    border: 1px solid #CDCDCD;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border 0.15s ease, background 0.15s ease;
+  }
+  
+  .item:hover .checkbox {
+    border-color: #BDBDBD;
+  }
+  
+  .checkbox:active {
+    border-color: var(--checkbox-active);
+  }
+  
+  .checkbox.checked {
+    background: var(--checkbox-checked);
+    border-color: var(--checkbox-checked);
+  }
+  
+  .checkbox.checked::after {
+    content: '';
+    width: 6px;
+    height: 10px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  
+  .checkbox.indeterminate {
+    background: var(--checkbox-checked);
+    border-color: var(--checkbox-checked);
+  }
+  
+  .checkbox.indeterminate::after {
+    content: '';
+    width: 10px;
+    height: 2px;
+    background: #000;
+    border-radius: 1px;
+  }
+  
+  .item:hover .checkbox:not(.checked):not(.indeterminate)::after {
+    content: '';
+    width: 6px;
+    height: 10px;
+    border: solid #E3E3E3;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  
+  /* ================== FOOTER ================== */
+  .footer {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  
+  /* ================== BUTTON ================== */
+  button {
+    width: 340px;
+    height: 40px;
+    background: var(--btn-main);
+    border: none;
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  
+  button:hover {
+    background: var(--btn-hover);
+  }
+  
+  button:active {
+    background: var(--btn-main);
+  }
